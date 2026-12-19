@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>迷你吸塵器｜圖片速查圖冊</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e5e7eb;
+      --badge-step: #e0f2fe;
+      --badge-step-text: #0369a1;
+      --badge-mat: #fef3c7;
+      --badge-mat-text: #92400e;
+      --badge-err: #fee2e2;
+      --badge-err-text: #b91c1c;
+      --badge-safe: #dcfce7;
+      --badge-safe-text: #15803d;
+      --badge-done: #ede9fe;
+      --badge-done-text: #6d28d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      font-weight: normal;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover {
+      background: #f1f5f9;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+    .status {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    .thumb-wrap {
+      background: #f8fafc;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .thumb-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .card-body {
+      padding: 10px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .code {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #111827;
+    }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-step { background: var(--badge-step); color: var(--badge-step-text); }
+    .b-mat { background: var(--badge-mat); color: var(--badge-mat-text); }
+    .b-err { background: var(--badge-err); color: var(--badge-err-text); }
+    .b-safe { background: var(--badge-safe); color: var(--badge-safe-text); }
+    .b-done { background: var(--badge-done); color: var(--badge-done-text); }
+    .title {
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    .meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: auto;
+    }
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: #fff;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .modal-img-wrap {
+      flex: 1;
+      overflow: auto;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      min-height: 260px;
+    }
+    .modal-img-wrap img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+    .modal-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>
+        迷你吸塵器｜圖片速查圖冊
+        <span class="subtitle">輸入圖號（如 A101、P01、E02B、F09）點擊即可放大查看</span>
+      </h1>
+      <div class="controls">
+        <input id="searchInput" class="search-box" type="search" placeholder="搜尋圖號、步驟（如 S02-02）、名稱或頁碼..." autocomplete="off" />
+      </div>
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-cat="全部">全部</button>
+        <button class="filter-btn" data-cat="步驟">步驟圖</button>
+        <button class="filter-btn" data-cat="材料">材料 (P)</button>
+        <button class="filter-btn" data-cat="成品">成品照</button>
+        <button class="filter-btn" data-cat="錯誤對照">錯誤對照</button>
+        <button class="filter-btn" data-cat="安全">安全 (F)</button>
+        <button class="filter-btn" data-cat="學習單">學習單</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="status" id="statusText">載入中...</div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-actions">
+          <a class="btn btn-primary" id="openRawBtn" target="_blank" rel="noopener">新分頁開原圖</a>
+          <button class="btn" id="closeModalBtn">關閉 (Esc)</button>
+        </div>
+      </div>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-footer">
+        <span id="modalMeta"></span>
+        <span id="modalPath"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+  {
+    "id": "P01",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "小馬達",
+    "page": 3,
+    "path": "assets/materials/P01.webp"
+  },
+  {
+    "id": "P02",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "刀閥電池盒",
+    "page": 4,
+    "path": "assets/materials/P02.webp"
+  },
+  {
+    "id": "P03",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "軸套",
+    "page": 5,
+    "path": "assets/materials/P03.webp"
+  },
+  {
+    "id": "P04",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "濾水網",
+    "page": 6,
+    "path": "assets/materials/P04.webp"
+  },
+  {
+    "id": "P05",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "塑膠片（5 mm，較薄）",
+    "page": 7,
+    "path": "assets/materials/P05.webp"
+  },
+  {
+    "id": "P06",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "塑膠片（8 mm，較厚）",
+    "page": 8,
+    "path": "assets/materials/P06.webp"
+  },
+  {
+    "id": "P07",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "寶特瓶",
+    "page": 9,
+    "path": "assets/materials/P07.webp"
+  },
+  {
+    "id": "P08",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "外方內圓木板",
+    "page": 10,
+    "path": "assets/materials/P08.webp"
+  },
+  {
+    "id": "P09",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "吸管",
+    "page": 11,
+    "path": "assets/materials/P09.webp"
+  },
+  {
+    "id": "P10",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "長方形松木條",
+    "page": 12,
+    "path": "assets/materials/P10.webp"
+  },
+  {
+    "id": "P11",
+    "stage": "S01",
+    "cat": "材料",
+    "title": "正方形松木條",
+    "page": 13,
+    "path": "assets/materials/P11.webp"
+  },
+  {
+    "id": "A01",
+    "stage": "S01 / S05",
+    "cat": "成品",
+    "title": "成品全貌",
+    "page": 14,
+    "path": "assets/completed/A01.webp"
+  },
+  {
+    "id": "A02",
+    "stage": "S05",
+    "cat": "成品",
+    "title": "成品側面",
+    "page": 15,
+    "path": "assets/completed/A02.webp"
+  },
+  {
+    "id": "A03",
+    "stage": "S05",
+    "cat": "成品",
+    "title": "馬達與電池盒側",
+    "page": 16,
+    "path": "assets/completed/A03.webp"
+  },
+  {
+    "id": "A04",
+    "stage": "S05",
+    "cat": "成品",
+    "title": "成品正面",
+    "page": 17,
+    "path": "assets/completed/A04.webp"
+  },
+  {
+    "id": "A101",
+    "stage": "S02-02",
+    "cat": "步驟",
+    "title": "木條凹槽加工圖",
+    "page": 18,
+    "path": "assets/steps/A101.webp"
+  },
+  {
+    "id": "A102",
+    "stage": "S02-02",
+    "cat": "步驟",
+    "title": "木條鋸切示範照",
+    "page": 19,
+    "path": "assets/steps/A102.webp"
+  },
+  {
+    "id": "A103",
+    "stage": "S02-02",
+    "cat": "錯誤對照",
+    "title": "木條密合示意圖",
+    "page": 20,
+    "path": "assets/errors/A103.webp"
+  },
+  {
+    "id": "A104",
+    "stage": "S02-03",
+    "cat": "步驟",
+    "title": "木條鑽孔定位圖",
+    "page": 21,
+    "path": "assets/steps/A104.webp"
+  },
+  {
+    "id": "A105",
+    "stage": "S02-03",
+    "cat": "成品",
+    "title": "木條鑽孔完成照",
+    "page": 22,
+    "path": "assets/completed/A105.webp"
+  },
+  {
+    "id": "A106",
+    "stage": "S02-04",
+    "cat": "步驟",
+    "title": "木條劃線照",
+    "page": 23,
+    "path": "assets/steps/A106.webp"
+  },
+  {
+    "id": "A107",
+    "stage": "S02-04",
+    "cat": "成品",
+    "title": "四段木條完成照",
+    "page": 24,
+    "path": "assets/completed/A107.webp"
+  },
+  {
+    "id": "A108",
+    "stage": "S02-05",
+    "cat": "學習單",
+    "title": "扇葉學習單與治具圖",
+    "page": 25,
+    "path": "assets/worksheets/A108.webp"
+  },
+  {
+    "id": "A109",
+    "stage": "S02-05",
+    "cat": "步驟",
+    "title": "畫線示範",
+    "page": 26,
+    "path": "assets/steps/A109.webp"
+  },
+  {
+    "id": "A110",
+    "stage": "S02-05",
+    "cat": "步驟",
+    "title": "加工示範",
+    "page": 27,
+    "path": "assets/steps/A110.webp"
+  },
+  {
+    "id": "A111",
+    "stage": "S02-05",
+    "cat": "步驟",
+    "title": "扇葉半徑",
+    "page": 28,
+    "path": "assets/steps/A111.webp"
+  },
+  {
+    "id": "A112",
+    "stage": "S02-05",
+    "cat": "步驟",
+    "title": "扇葉形狀",
+    "page": 29,
+    "path": "assets/steps/A112.webp"
+  },
+  {
+    "id": "A113",
+    "stage": "S02-05",
+    "cat": "步驟",
+    "title": "扇葉葉片數",
+    "page": 30,
+    "path": "assets/steps/A113.webp"
+  },
+  {
+    "id": "A114",
+    "stage": "S02-05",
+    "cat": "步驟",
+    "title": "扇葉摺角",
+    "page": 31,
+    "path": "assets/steps/A114.webp"
+  },
+  {
+    "id": "A115",
+    "stage": "S02-06",
+    "cat": "步驟",
+    "title": "貼膠與備料照",
+    "page": 32,
+    "path": "assets/steps/A115.webp"
+  },
+  {
+    "id": "A116",
+    "stage": "S02-06",
+    "cat": "步驟",
+    "title": "濾網平攤照",
+    "page": 33,
+    "path": "assets/steps/A116.webp"
+  },
+  {
+    "id": "A117",
+    "stage": "S02-06",
+    "cat": "成品",
+    "title": "濾網黏合完成照",
+    "page": 34,
+    "path": "assets/completed/A117.webp"
+  },
+  {
+    "id": "A118",
+    "stage": "S02-07",
+    "cat": "步驟",
+    "title": "瓶身裁剪示意圖",
+    "page": 35,
+    "path": "assets/steps/A118.webp"
+  },
+  {
+    "id": "A119",
+    "stage": "S02-07",
+    "cat": "步驟",
+    "title": "貼膠帶照",
+    "page": 36,
+    "path": "assets/steps/A119.webp"
+  },
+  {
+    "id": "A120",
+    "stage": "S02-07",
+    "cat": "步驟",
+    "title": "裁剪完成照",
+    "page": 37,
+    "path": "assets/steps/A120.webp"
+  },
+  {
+    "id": "A121",
+    "stage": "S02-07",
+    "cat": "步驟",
+    "title": "瓶蓋內側中心",
+    "page": 38,
+    "path": "assets/steps/A121.webp"
+  },
+  {
+    "id": "A122",
+    "stage": "S02-07",
+    "cat": "步驟",
+    "title": "鑽頭對位照",
+    "page": 39,
+    "path": "assets/steps/A122.webp"
+  },
+  {
+    "id": "A123",
+    "stage": "S02-07",
+    "cat": "步驟",
+    "title": "內側照",
+    "page": 40,
+    "path": "assets/steps/A123.webp"
+  },
+  {
+    "id": "A124",
+    "stage": "S02-07",
+    "cat": "步驟",
+    "title": "外側照",
+    "page": 41,
+    "path": "assets/steps/A124.webp"
+  },
+  {
+    "id": "A125",
+    "stage": "S02-07",
+    "cat": "成品",
+    "title": "寶特瓶加工完成照",
+    "page": 42,
+    "path": "assets/completed/A125.webp"
+  },
+  {
+    "id": "A126",
+    "stage": "S03-01",
+    "cat": "步驟",
+    "title": "扇葉試裝照",
+    "page": 43,
+    "path": "assets/steps/A126.webp"
+  },
+  {
+    "id": "A127",
+    "stage": "S03-01",
+    "cat": "步驟",
+    "title": "接線位置一",
+    "page": 44,
+    "path": "assets/steps/A127.webp"
+  },
+  {
+    "id": "A128",
+    "stage": "S03-01",
+    "cat": "步驟",
+    "title": "接線位置二",
+    "page": 45,
+    "path": "assets/steps/A128.webp"
+  },
+  {
+    "id": "A129",
+    "stage": "S03-01",
+    "cat": "成品",
+    "title": "標記與焊接完成照",
+    "page": 46,
+    "path": "assets/completed/A129.webp"
+  },
+  {
+    "id": "A130",
+    "stage": "S04-01",
+    "cat": "步驟",
+    "title": "上膠與放置第一段木條",
+    "page": 47,
+    "path": "assets/steps/A130.webp"
+  },
+  {
+    "id": "A131",
+    "stage": "S04-01",
+    "cat": "步驟",
+    "title": "四段木條排列圖",
+    "page": 48,
+    "path": "assets/steps/A131.webp"
+  },
+  {
+    "id": "A132",
+    "stage": "S04-01",
+    "cat": "成品",
+    "title": "組合一完成照",
+    "page": 49,
+    "path": "assets/completed/A132.webp"
+  },
+  {
+    "id": "A133",
+    "stage": "S04-02",
+    "cat": "步驟",
+    "title": "木條與凹槽對照照",
+    "page": 50,
+    "path": "assets/steps/A133.webp"
+  },
+  {
+    "id": "A134",
+    "stage": "S04-02",
+    "cat": "步驟",
+    "title": "轉軸垂直示意照",
+    "page": 51,
+    "path": "assets/steps/A134.webp"
+  },
+  {
+    "id": "A135",
+    "stage": "S04-02",
+    "cat": "步驟",
+    "title": "電池盒安裝示例",
+    "page": 52,
+    "path": "assets/steps/A135.webp"
+  },
+  {
+    "id": "A136",
+    "stage": "S04-03",
+    "cat": "步驟",
+    "title": "寶特瓶與圓孔對位照",
+    "page": 53,
+    "path": "assets/steps/A136.webp"
+  },
+  {
+    "id": "A137",
+    "stage": "S04-03",
+    "cat": "步驟",
+    "title": "寶特瓶就位照",
+    "page": 54,
+    "path": "assets/steps/A137.webp"
+  },
+  {
+    "id": "A138",
+    "stage": "S04-03",
+    "cat": "步驟",
+    "title": "接縫上膠位置照",
+    "page": 55,
+    "path": "assets/steps/A138.webp"
+  },
+  {
+    "id": "A139",
+    "stage": "S04-04",
+    "cat": "步驟",
+    "title": "兩組件對照照",
+    "page": 56,
+    "path": "assets/steps/A139.webp"
+  },
+  {
+    "id": "A140",
+    "stage": "S04-04",
+    "cat": "錯誤對照",
+    "title": "扇葉間隙正誤對照",
+    "page": 57,
+    "path": "assets/errors/A140.webp"
+  },
+  {
+    "id": "A141",
+    "stage": "S04-04",
+    "cat": "成品",
+    "title": "螺絲固定位置照",
+    "page": 58,
+    "path": "assets/completed/A141.webp"
+  },
+  {
+    "id": "D01",
+    "stage": "S02-01",
+    "cat": "步驟",
+    "title": "木條保留段",
+    "page": 59,
+    "path": "assets/steps/D01.svg"
+  },
+  {
+    "id": "E01",
+    "stage": "S02-06",
+    "cat": "錯誤對照",
+    "title": "濾網覆蓋範圍",
+    "page": 60,
+    "path": "assets/errors/E01.svg"
+  },
+  {
+    "id": "E02",
+    "stage": "S02-02",
+    "cat": "錯誤對照",
+    "title": "兩支木條的凹槽位置",
+    "page": 61,
+    "path": "assets/errors/E02.svg"
+  },
+  {
+    "id": "E02B",
+    "stage": "S02-02",
+    "cat": "錯誤對照",
+    "title": "木條兩端對齊，馬達孔仍錯位",
+    "page": 62,
+    "path": "assets/errors/E02B.svg"
+  },
+  {
+    "id": "F01",
+    "stage": "S02",
+    "cat": "安全",
+    "title": "加工前先確認",
+    "page": 63,
+    "path": "assets/safety/F01.svg"
+  },
+  {
+    "id": "F02",
+    "stage": "S03",
+    "cat": "安全",
+    "title": "焊接前先確認",
+    "page": 64,
+    "path": "assets/safety/F02.svg"
+  },
+  {
+    "id": "F03",
+    "stage": "S04",
+    "cat": "安全",
+    "title": "通電前先確認",
+    "page": 65,
+    "path": "assets/safety/F03.svg"
+  },
+  {
+    "id": "F04",
+    "stage": "S05",
+    "cat": "安全",
+    "title": "異常時立即停下",
+    "page": 66,
+    "path": "assets/safety/F04.svg"
+  },
+  {
+    "id": "F05",
+    "stage": "全程",
+    "cat": "安全",
+    "title": "進教室與走動",
+    "page": 67,
+    "path": "assets/safety/F05.svg"
+  },
+  {
+    "id": "F06",
+    "stage": "全程",
+    "cat": "安全",
+    "title": "服裝與護具",
+    "page": 68,
+    "path": "assets/safety/F06.svg"
+  },
+  {
+    "id": "F07",
+    "stage": "全程",
+    "cat": "安全",
+    "title": "機具區與平板",
+    "page": 69,
+    "path": "assets/safety/F07.svg"
+  },
+  {
+    "id": "F08",
+    "stage": "全程",
+    "cat": "安全",
+    "title": "工具領用與檢查",
+    "page": 70,
+    "path": "assets/safety/F08.svg"
+  },
+  {
+    "id": "F09",
+    "stage": "S02-01/02/04",
+    "cat": "安全",
+    "title": "線鋸機",
+    "page": 71,
+    "path": "assets/safety/F09.svg"
+  },
+  {
+    "id": "F10",
+    "stage": "S02-03/07",
+    "cat": "安全",
+    "title": "鑽孔機",
+    "page": 72,
+    "path": "assets/safety/F10.svg"
+  },
+  {
+    "id": "F11",
+    "stage": "S02-05/07",
+    "cat": "安全",
+    "title": "剪刀與尖錐",
+    "page": 73,
+    "path": "assets/safety/F11.svg"
+  },
+  {
+    "id": "F12",
+    "stage": "S02-02/04",
+    "cat": "安全",
+    "title": "砂紙與木屑",
+    "page": 74,
+    "path": "assets/safety/F12.svg"
+  },
+  {
+    "id": "F13",
+    "stage": "S02-07/S03/S04",
+    "cat": "安全",
+    "title": "熱熔膠槍",
+    "page": 75,
+    "path": "assets/safety/F13.svg"
+  },
+  {
+    "id": "F14",
+    "stage": "S03-01",
+    "cat": "安全",
+    "title": "電烙鐵與焊接",
+    "page": 76,
+    "path": "assets/safety/F14.svg"
+  },
+  {
+    "id": "F15",
+    "stage": "S04-04",
+    "cat": "安全",
+    "title": "螺絲起子",
+    "page": 77,
+    "path": "assets/safety/F15.svg"
+  },
+  {
+    "id": "F16",
+    "stage": "S03/S04/S05",
+    "cat": "安全",
+    "title": "電池與旋轉扇葉",
+    "page": 78,
+    "path": "assets/safety/F16.svg"
+  },
+  {
+    "id": "F17",
+    "stage": "全程",
+    "cat": "安全",
+    "title": "異常、受傷與求助",
+    "page": 79,
+    "path": "assets/safety/F17.svg"
+  },
+  {
+    "id": "F18",
+    "stage": "全程",
+    "cat": "安全",
+    "title": "下課與歸還",
+    "page": 80,
+    "path": "assets/safety/F18.svg"
+  }
+];
+
+    let currentCat = "全部";
+    const grid = document.getElementById("grid");
+    const statusText = document.getElementById("statusText");
+    const searchInput = document.getElementById("searchInput");
+    const filterBar = document.getElementById("filterBar");
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalImg = document.getElementById("modalImg");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalPath = document.getElementById("modalPath");
+    const openRawBtn = document.getElementById("openRawBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function badgeClass(cat) {
+      if (cat === "材料") return "b-mat";
+      if (cat === "錯誤對照") return "b-err";
+      if (cat === "安全") return "b-safe";
+      if (cat === "成品") return "b-done";
+      return "b-step";
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = ITEMS.filter(item => {
+        const matchCat = currentCat === "全部" || item.cat === currentCat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return (
+          item.id.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.stage.toLowerCase().includes(q) ||
+          String(item.page).includes(q) ||
+          item.cat.toLowerCase().includes(q)
+        );
+      });
+
+      statusText.textContent = `顯示 ${filtered.length} / ${ITEMS.length} 張圖`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">找不到符合條件的圖片，請試著清除搜尋字或切換分類。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card" data-id="${item.id}">
+          <div class="thumb-wrap">
+            <img src="${item.path}" alt="${item.id} ${item.title}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="code">${item.id}</span>
+              <span class="badge ${badgeClass(item.cat)}">${item.cat}</span>
+            </div>
+            <div class="title">${item.title}</div>
+            <div class="meta">${item.stage} ｜ PDF 第 ${item.page} 頁</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(item) {
+      modalTitle.textContent = `${item.id}｜${item.title}`;
+      modalImg.src = item.path;
+      modalImg.alt = `${item.id} ${item.title}`;
+      modalMeta.textContent = `對應階段：${item.stage} ｜ Pictures.pdf 第 ${item.page} 頁`;
+      modalPath.textContent = item.path;
+      openRawBtn.href = item.path;
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modalImg.src = "";
+    }
+
+    grid.addEventListener("click", (e) => {
+      const card = e.target.closest(".card");
+      if (!card) return;
+      const item = ITEMS.find(x => x.id === card.dataset.id);
+      if (item) openModal(item);
+    });
+
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCat = btn.dataset.cat;
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // 支援網址參數直接開啟指定圖號，例如 ?img=A101 或 #A101
+    const params = new URLSearchParams(window.location.search);
+    const targetId = (params.get("img") || window.location.hash.replace("#", "")).trim().toUpperCase();
+    render();
+    if (targetId) {
+      searchInput.value = targetId;
+      render();
+      const found = ITEMS.find(x => x.id.toUpperCase() === targetId);
+      if (found) openModal(found);
+    }
+  </script>
+</body>
+</html>
