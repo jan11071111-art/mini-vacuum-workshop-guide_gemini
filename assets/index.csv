@@ -1,0 +1,79 @@
+﻿圖號,相關步驟,用途,相對路徑,主動展示步驟
+P01,S01,小馬達,assets/materials/P01.webp,
+P02,S01,刀閥電池盒,assets/materials/P02.webp,
+P03,S01,軸套,assets/materials/P03.webp,
+P04,S01,濾水網,assets/materials/P04.webp,
+P05,S01,塑膠片（5 mm，較薄）,assets/materials/P05.webp,
+P06,S01,塑膠片（8 mm，較厚）,assets/materials/P06.webp,
+P07,S01,寶特瓶,assets/materials/P07.webp,
+P08,S01,外方內圓木板,assets/materials/P08.webp,
+P09,S01,吸管,assets/materials/P09.webp,
+P10,S01,長方形松木條,assets/materials/P10.webp,
+P11,S01,正方形松木條,assets/materials/P11.webp,
+A01,S05,成品全貌,assets/completed/A01.webp,S01
+A02,S05,成品側面,assets/completed/A02.webp,
+A03,S05,馬達與電池盒側,assets/completed/A03.webp,
+A04,S05,成品正面,assets/completed/A04.webp,S05
+A101,S02-02,木條凹槽加工圖 S02-02,assets/steps/A101.webp,S02-02
+A102,S02-02,木條鋸切示範照 S02-02,assets/steps/A102.webp,
+A103,S02-02,木條密合示意圖 S02-02,assets/errors/A103.webp,
+A104,S02-03,木條鑽孔定位圖,assets/steps/A104.webp,S02-03
+A105,S02-03,木條鑽孔完成照 S02-03,assets/completed/A105.webp,
+A106,S02-04,木條劃線照,assets/steps/A106.webp,S02-04
+A107,S02-04,四段木條完成照,assets/completed/A107.webp,
+A108,S02-05,扇葉學習單與治具圖,assets/worksheets/A108.webp,S02-05
+A109,S02-05,畫線示範,assets/steps/A109.webp,
+A110,S02-05,加工示範,assets/steps/A110.webp,
+A111,S02-05,半徑,assets/steps/A111.webp,
+A112,S02-05,形狀,assets/steps/A112.webp,
+A113,S02-05,葉片數,assets/steps/A113.webp,
+A114,S02-05,摺角,assets/steps/A114.webp,
+A115,S02-06,貼膠與備料照,assets/steps/A115.webp,S02-06
+A116,S02-06,濾網平攤照,assets/steps/A116.webp,
+A117,S02-06,濾網黏合完成照,assets/completed/A117.webp,
+A118,S02-07,裁剪示意圖,assets/steps/A118.webp,S02-07
+A119,S02-07,貼膠帶照,assets/steps/A119.webp,
+A120,S02-07,裁剪完成照,assets/steps/A120.webp,
+A121,S02-07,瓶蓋內側中心,assets/steps/A121.webp,
+A122,S02-07,鑽頭對位照,assets/steps/A122.webp,
+A123,S02-07,內側照,assets/steps/A123.webp,
+A124,S02-07,外側照,assets/steps/A124.webp,
+A125,S02-07,寶特瓶加工完成照,assets/completed/A125.webp,
+A126,S03-01,扇葉試裝照,assets/steps/A126.webp,S03-01
+A127,S03-01,接線位置一,assets/steps/A127.webp,
+A128,S03-01,接線位置二,assets/steps/A128.webp,
+A129,S03-01,標記與焊接完成照,assets/completed/A129.webp,
+A130,S04-01,上膠與放置第一段木條的照片,assets/steps/A130.webp,
+A131,S04-01,四段木條排列圖,assets/steps/A131.webp,S04-01
+A132,S04-01,組合一完成照,assets/completed/A132.webp,
+A133,S04-02,木條與凹槽對照照,assets/steps/A133.webp,S04-02
+A134,S04-02,轉軸垂直示意照,assets/steps/A134.webp,
+A135,S04-02,電池盒安裝示例,assets/steps/A135.webp,
+A136,S04-03,寶特瓶與圓孔對位照,assets/steps/A136.webp,S04-03
+A137,S04-03,寶特瓶就位照,assets/steps/A137.webp,
+A138,S04-03,接縫上膠位置照,assets/steps/A138.webp,
+A139,S04-04,兩組件對照照,assets/steps/A139.webp,S04-04
+A140,S04-04,扇葉間隙正誤對照,assets/errors/A140.webp,
+A141,S04-04,螺絲固定位置照,assets/completed/A141.webp,
+D01,S02-01,木條保留段,assets/steps/D01.svg,S02-01
+E01,S02-06,濾網覆蓋範圍,assets/errors/E01.svg,
+E02,S02-02,兩支木條的凹槽位置,assets/errors/E02.svg,
+E02B,S02-02,木條兩端對齊，馬達孔仍錯位,assets/errors/E02B.svg,
+F01,S02,加工前先確認,assets/safety/F01.svg,
+F02,S03,焊接前先確認,assets/safety/F02.svg,
+F03,S04,通電前先確認,assets/safety/F03.svg,
+F04,S05,異常時立即停下,assets/safety/F04.svg,
+F05,全程,進教室與走動,assets/safety/F05.svg,
+F06,全程,服裝與護具,assets/safety/F06.svg,
+F07,全程,機具區與平板,assets/safety/F07.svg,
+F08,全程,工具領用與檢查,assets/safety/F08.svg,
+F09,S02-01 S02-02 S02-04,線鋸機,assets/safety/F09.svg,
+F10,S02-03 S02-07,鑽孔機,assets/safety/F10.svg,
+F11,S02-05 S02-07,剪刀與尖錐,assets/safety/F11.svg,
+F12,S02-02 S02-04,砂紙與木屑,assets/safety/F12.svg,
+F13,S02-07 S03-01 S04-02 S04-03,熱熔膠槍,assets/safety/F13.svg,
+F14,S03-01,電烙鐵與焊接,assets/safety/F14.svg,
+F15,S04-04,螺絲起子,assets/safety/F15.svg,
+F16,S03-01 S04-04 S05,電池與旋轉扇葉,assets/safety/F16.svg,
+F17,全程,異常、受傷與求助,assets/safety/F17.svg,
+F18,全程,下課與歸還,assets/safety/F18.svg,
